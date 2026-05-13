@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 
 public class GameManager : MonoBehaviour
 {
@@ -14,9 +15,14 @@ public class GameManager : MonoBehaviour
     // Скільки рядків коду автоматично перетворюється на гроші щосекунди
     public double salesSpeed = 1.0;      
 
+    [Header("UI Elements")]
+    public TextMeshProUGUI codeText;
+    public TextMeshProUGUI moneyText;
+
     void Update()
     {
         SellCodeAutomatically();
+        UpdateUI();
     }
 
     private void SellCodeAutomatically()
@@ -38,5 +44,22 @@ public class GameManager : MonoBehaviour
             codeLines -= codeToSell;
             money += codeToSell * codeToMoneyRate;
         }
+    }
+
+    private void UpdateUI()
+    {
+        // Запобіжник, щоб Unity не видавав помилку, якщо тексти ще не підключені
+        if (codeText != null && moneyText != null)
+        {
+            // Використовуємо наш підготовлений форматер
+            codeText.text = $"Lines of code: {Utilities.FormatNumber(codeLines)}";
+            moneyText.text = $"Money: ${Utilities.FormatNumber(money)}"; 
+        }
+    }
+
+    public void WriteCode()
+    {
+        codeLines += 1;
+        UpdateUI();
     }
 }
