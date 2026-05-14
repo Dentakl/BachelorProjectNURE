@@ -24,6 +24,10 @@ public class ShopManager : MonoBehaviour
         {
             // Створюємо копію префабу і робимо shopPanel його батьківським об'єктом
             GameObject newWorkerCard = Instantiate(workerItemPrefab, shopPanel);
+
+            // Отримуємо компонент WorkerItem і передаємо йому дані
+            WorkerItem itemScript = newWorkerCard.GetComponent<WorkerItem>();
+            itemScript.Setup(workerData);
         }
     }
 }
