@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e2277dd845f248a0bac1d19c91fdefe, type: 3}
   m_Name: SeniorDeveloper
   m_EditorClassIdentifier: Assembly-CSharp::GeneratorData
-  workerName: Junior Dev
-  baseCost: 50
-  baseProductionPerSecond: 1
+  workerName: Senior Dev
+  baseCost: 200
+  baseProductionPerSecond: 5
   costMultiplier: 1.15

@@ -149,6 +149,7 @@ GameObject:
   - component: {fileID: 9011482014127955341}
   - component: {fileID: 4218786220694977668}
   - component: {fileID: 3991477643817314256}
+  - component: {fileID: 2307942942961539887}
   m_Layer: 5
   m_Name: WorkItem_UI
   m_TagString: Untagged
@@ -236,6 +237,21 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &2307942942961539887
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3481993325179794218}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5eda4330fc2c0402281010b598cd182a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorkerItem
+  nameText: {fileID: 7531599521511661842}
+  statsText: {fileID: 6496906455961226112}
+  buyButton: {fileID: 2246926934008808854}
 --- !u!1 &6784594725964618753
 GameObject:
   m_ObjectHideFlags: 0
@@ -356,7 +372,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 7172917761959492936}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2307942942961539887}
+        m_TargetAssemblyTypeName: WorkerItem, Assembly-CSharp
+        m_MethodName: BuyWorker
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &6836946926469378335
 GameObject:
   m_ObjectHideFlags: 0

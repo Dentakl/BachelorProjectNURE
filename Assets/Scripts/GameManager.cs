@@ -3,6 +3,10 @@ using TMPro;
 
 public class GameManager : MonoBehaviour
 {
+
+    // Синглтон для легкого доступу з інших скриптів
+    public static GameManager instance;
+
     [Header("Startup Resources")]
     // Рядки коду, які написав гравець або працівники
     public double codeLines = 0; 
@@ -13,14 +17,24 @@ public class GameManager : MonoBehaviour
     // Ціна, за яку продається 1 рядок коду (на початку $1.0)
     public double codeToMoneyRate = 1.0; 
     // Скільки рядків коду автоматично перетворюється на гроші щосекунди
-    public double salesSpeed = 1.0;      
+    public double salesSpeed = 1.0;   
+    // Скільки всього коду генерують усі розробники на сек.
+    public double totalCodeProduction = 0;   
 
     [Header("UI Elements")]
     public TextMeshProUGUI codeText;
     public TextMeshProUGUI moneyText;
 
+    private void Awake()
+    {
+        instance = this;
+    }
+
     void Update()
     {
+        // Автоматичне написання коду розробниками
+        codeLines += totalCodeProduction * Time.deltaTime;
+        
         SellCodeAutomatically();
         UpdateUI();
     }
