@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: SeniorDeveloper
   m_EditorClassIdentifier: Assembly-CSharp::GeneratorData
   workerName: Senior Dev
-  baseCost: 200
-  baseProductionPerSecond: 5
+  baseCost: 750
+  baseProductionPerSecond: 15
   costMultiplier: 1.15
