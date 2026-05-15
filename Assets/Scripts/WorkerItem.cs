@@ -54,6 +54,6 @@ public class WorkerItem : MonoBehaviour
     {
         // Нам потрібно перерахувати весь дохід. 
         // Але простіше: просто додаємо базовий дохід одного працівника до загального пулу
-        GameManager.instance.totalCodeProduction += data.baseProductionPerSecond;
+        GameManager.instance.baseCodeProduction += data.baseProductionPerSecond;
     }
 }

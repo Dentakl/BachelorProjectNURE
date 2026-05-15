@@ -17,9 +17,18 @@ public class GameManager : MonoBehaviour
     // Ціна, за яку продається 1 рядок коду (на початку $1.0)
     public double codeToMoneyRate = 1.0; 
     // Скільки рядків коду автоматично перетворюється на гроші щосекунди
-    public double salesSpeed = 1.0;   
-    // Скільки всього коду генерують усі розробники на сек.
-    public double totalCodeProduction = 0;   
+    public double baseSalesSpeed = 1.0;   
+    public double salesSpeedBonus = 0;
+
+
+    // Сума БАЗОВОГО доходу від усіх куплених юнітів
+    public double baseCodeProduction = 0; 
+    // Множник ефективності (курси, залізо тощо). 1.0 = 100%
+    public double productionMultiplier = 1.0;
+
+    // Динамічний показник: база * множник
+    public double CurrentCodeProduction => baseCodeProduction * productionMultiplier;
+    public double CurrentSalesSpeed => baseSalesSpeed + salesSpeedBonus;
 
     [Header("UI Elements")]
     public TextMeshProUGUI codeText;
@@ -33,7 +42,7 @@ public class GameManager : MonoBehaviour
     void Update()
     {
         // Автоматичне написання коду розробниками
-        codeLines += totalCodeProduction * Time.deltaTime;
+        codeLines += CurrentCodeProduction * Time.deltaTime;
         
         SellCodeAutomatically();
         UpdateUI();
@@ -47,7 +56,7 @@ public class GameManager : MonoBehaviour
         if (codeLines > 0)
         {
             // Розраховуємо об'єм продажу залежно від часу, що минув з минулого кадру
-            double codeToSell = salesSpeed * Time.deltaTime; 
+            double codeToSell = CurrentSalesSpeed * Time.deltaTime; 
             
             // Запобіжник: не продаємо більше, ніж маємо
             if (codeToSell > codeLines) 
