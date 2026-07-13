@@ -26,6 +26,10 @@ public class GameManager : MonoBehaviour
     [HideInInspector] public double globalClickCodeMultiplier = 1.0;
     [HideInInspector] public double globalClickSellMultiplier = 1.0;
 
+    [Header("Meta Progression (Prestige)")]
+    public double founderShares = 0;      // Акції для престижу
+    public double lifetimeEarnings = 0;   // Зароблено грошей за весь час
+
     private void Awake()
     {
         if (Instance == null)
@@ -37,6 +41,27 @@ public class GameManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+    }
+
+    private void Start()
+    {
+        // 1. Спочатку заповнюємо картки працівників у магазині
+        if (ShopManager.Instance != null)
+        {
+            ShopManager.Instance.PopulateShop();
+        }
+
+        // 2. Завантажуємо стан гри
+        LoadGameState();
+
+        // 3. Тільки ПІСЛЯ завантаження активуємо перевірку доступних апгрейдів
+        if (UpgradeManager.Instance != null)
+        {
+            UpgradeManager.Instance.CheckUnlocks();
+        }
+
+        // 4. Перераховуємо виробництво
+        RecalculateProduction();
     }
 
     private void Update()
@@ -73,7 +98,90 @@ public class GameManager : MonoBehaviour
         // Продаємо код за клік, але не більше, ніж є в наявності
         double amountToSell = System.Math.Min(sellPerClick * globalClickSellMultiplier * globalSalesMultiplier, codeLines);
         codeLines -= amountToSell;
-        money += amountToSell * codePrice;
+        double gain = amountToSell * codePrice;
+        money += gain;
+        lifetimeEarnings += gain; // Додаємо до накопичувального життєвого балансу
+    }
+
+    // --- АВТОМАТИЧНЕ ЗБЕРЕЖЕННЯ / ЗАВАНТАЖЕННЯ ---
+
+    public void SaveGameState()
+    {
+        SaveData data = new SaveData();
+        data.money = money;
+        data.codeLines = codeLines;
+        data.founderShares = founderShares;
+        data.lifetimeEarnings = lifetimeEarnings;
+        data.lastSaveTime = System.DateTime.UtcNow.ToString("O"); // Зберігаємо ISO 8601 UTC рядок
+
+        // Зберігаємо рівні працівників
+        if (ShopManager.Instance != null)
+        {
+            foreach (var gen in ShopManager.Instance.activeGenerators)
+            {
+                data.workers.Add(new WorkerSaveEntry(gen.Data.name, gen.CurrentLevel));
+            }
+        }
+
+        // Зберігаємо куплені апгрейди
+        if (UpgradeManager.Instance != null)
+        {
+            foreach (var upgrade in UpgradeManager.Instance.purchasedUpgrades)
+            {
+                data.purchasedUpgrades.Add(upgrade.name);
+            }
+        }
+
+        SaveSystem.Save(data);
+    }
+
+    public void LoadGameState()
+    {
+        SaveData data = SaveSystem.Load();
+        money = data.money;
+        codeLines = data.codeLines;
+        founderShares = data.founderShares;
+        lifetimeEarnings = data.lifetimeEarnings;
+
+        // Завантажуємо рівні працівників
+        if (ShopManager.Instance != null && data.workers != null)
+        {
+            foreach (var entry in data.workers)
+            {
+                var worker = ShopManager.Instance.activeGenerators.Find(w => w.Data.name == entry.workerName);
+                if (worker != null)
+                {
+                    worker.LoadLevel(entry.level);
+                }
+            }
+        }
+
+        // Завантажуємо куплені апгрейди
+        if (UpgradeManager.Instance != null && data.purchasedUpgrades != null)
+        {
+            UpgradeManager.Instance.purchasedUpgrades.Clear();
+            foreach (var upgradeName in data.purchasedUpgrades)
+            {
+                var upgrade = System.Array.Find(UpgradeManager.Instance.upgradesData, u => u.name == upgradeName);
+                if (upgrade != null)
+                {
+                    UpgradeManager.Instance.purchasedUpgrades.Add(upgrade);
+                }
+            }
+        }
+    }
+
+    private void OnApplicationQuit()
+    {
+        SaveGameState();
+    }
+
+    private void OnApplicationPause(bool pauseStatus)
+    {
+        if (pauseStatus)
+        {
+            SaveGameState();
+        }
     }
 
     // --- ПЕРЕРАХУНОК ДОХОДУ (Викликається при покупці будь-чого) ---

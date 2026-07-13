@@ -21,10 +21,7 @@ public class UpgradeManager : MonoBehaviour
         else Destroy(gameObject);
     }
 
-    private void Start()
-    {
-        CheckUnlocks();
-    }
+
 
     //  ГОЛОВНА ЛОГІКА: Перевірка умов
     public void CheckUnlocks()
