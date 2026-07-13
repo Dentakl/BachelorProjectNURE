@@ -25,6 +25,12 @@ public class WorkerItem : MonoBehaviour
         UpdateUI();
     }
 
+    public void LoadLevel(int level)
+    {
+        currentLevel = level;
+        UpdateUI();
+    }
+
     public double GetCurrentProduction()
     {
         return data.baseProductionPerSecond * currentLevel * personalMultiplier;

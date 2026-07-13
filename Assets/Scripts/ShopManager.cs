@@ -25,12 +25,7 @@ public class ShopManager : MonoBehaviour
         else Destroy(gameObject);
     }
 
-    private void Start()
-    {
-        PopulateShop();
-    }
-
-    private void PopulateShop()
+    public void PopulateShop()
     {
         // Очищуємо будь-які залишкові об'єкти (плейсхолдери або дублікати) перед спавном
         ClearContentChildren(shopContent);
