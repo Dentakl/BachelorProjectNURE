@@ -7,7 +7,13 @@ public class Utilities
     
     public static string FormatNumber(double value)
     {
-        // Якщо число менше 1000, просто виводимо його як ціле
+        // Якщо число менше 100, показуємо один знак після коми (напр. 0.5, 10.5)
+        if (value < 100d)
+        {
+            return value.ToString("F1");
+        }
+
+        // Від 100 до 999 — ціле число без десяткових
         if (value < 1000d)
         {
             return Mathf.FloorToInt((float)value).ToString();

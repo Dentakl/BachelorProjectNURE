@@ -1,88 +1,173 @@
 using UnityEngine;
-using TMPro;
 
 public class GameManager : MonoBehaviour
 {
+    public static GameManager Instance { get; private set; }
 
-    // Синглтон для легкого доступу з інших скриптів
-    public static GameManager instance;
+    [Header("Resources (Банк та Склад)")]
+    public double codeLines = 0; // Наш код на "складі"
+    public double money = 0;     // Наш баланс
 
-    [Header("Startup Resources")]
-    // Рядки коду, які написав гравець або працівники
-    public double codeLines = 0; 
-    // Накопичений капітал стартапу
-    public double money = 0;     
+    [Header("Economy Stats")]
+    public double totalCodePerSecond = 0;   // Скільки коду пишуть розробники
+    public double totalSalesPerSecond = 0;  // Скільки коду продають маркетологи
+    public double codePrice = 1.0;          // Скільки коштує 1 рядок коду (наприклад $1)
+    private double baseCodePrice;           // Базова ціна для розрахунку бонусів
+    
+    [Header("Click Stats")]
+    public double codePerClick = 1;         // Скільки коду дає 1 клік
+    public double sellPerClick = 1;         // Скільки коду продає 1 клік (для кнопки Sell)
 
-    [Header("Economy Settings")]
-    // Ціна, за яку продається 1 рядок коду (на початку $1.0)
-    public double codeToMoneyRate = 1.0; 
-    // Скільки рядків коду автоматично перетворюється на гроші щосекунди
-    public double baseSalesSpeed = 1.0;   
-    public double salesSpeedBonus = 0;
+    // Глобальні множники для майбутніх апгрейдів
+    [HideInInspector] public double globalCodeMultiplier = 1.0;
+    [HideInInspector] public double globalSalesMultiplier = 1.0;
 
-
-    // Сума БАЗОВОГО доходу від усіх куплених юнітів
-    public double baseCodeProduction = 0; 
-    // Множник ефективності (курси, залізо тощо). 1.0 = 100%
-    public double productionMultiplier = 1.0;
-
-    // Динамічний показник: база * множник
-    public double CurrentCodeProduction => baseCodeProduction * productionMultiplier;
-    public double CurrentSalesSpeed => baseSalesSpeed + salesSpeedBonus;
-
-    [Header("UI Elements")]
-    public TextMeshProUGUI codeText;
-    public TextMeshProUGUI moneyText;
+    // Множники кліків (керуються апгрейдами ClickCodeBoost / ClickSellBoost)
+    [HideInInspector] public double globalClickCodeMultiplier = 1.0;
+    [HideInInspector] public double globalClickSellMultiplier = 1.0;
 
     private void Awake()
     {
-        instance = this;
-    }
-
-    void Update()
-    {
-        // Автоматичне написання коду розробниками
-        codeLines += CurrentCodeProduction * Time.deltaTime;
-        
-        SellCodeAutomatically();
-        UpdateUI();
-    }
-
-    private void SellCodeAutomatically()
-    {
-        // Якщо у нас є написаний код, "відділ продажів" починає роботу (на початку продає за логікою сам персонаж гравця,
-        // але далі буде можливість купляти працівників відділу маркетингу, які будуть збільшувати codeToMoneyRate 
-        // та salesSpeed)
-        if (codeLines > 0)
+        if (Instance == null)
         {
-            // Розраховуємо об'єм продажу залежно від часу, що минув з минулого кадру
-            double codeToSell = CurrentSalesSpeed * Time.deltaTime; 
+            Instance = this;
+            baseCodePrice = codePrice;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    private void Update()
+    {
+        // 1. Пасивна генерація коду (Розробники)
+        codeLines += totalCodePerSecond * Time.deltaTime;
+
+        // 2. Пасивний продаж коду (Маркетологи)
+        if (totalSalesPerSecond > 0 && codeLines > 0)
+        {
+            // Рахуємо, скільки МАКСИМУМ ми можемо продати в цей кадр
+            double maxCodeToSell = totalSalesPerSecond * Time.deltaTime;
             
-            // Запобіжник: не продаємо більше, ніж маємо
-            if (codeToSell > codeLines) 
+            // Пляшкове горлечко: ми не можемо продати більше коду, ніж у нас є!
+            double actualCodeToSell = System.Math.Min(maxCodeToSell, codeLines);
+
+            // Віднімаємо проданий код і додаємо гроші
+            codeLines -= actualCodeToSell;
+            money += actualCodeToSell * codePrice;
+        }
+    }
+
+    // --- МЕТОДИ ДЛЯ КНОПОК ---
+
+    // Для кнопки "Write Code"
+    public void ClickWriteCode()
+    {
+        codeLines += codePerClick * globalClickCodeMultiplier * globalCodeMultiplier;
+    }
+
+    // Для кнопки "Sell Code"
+    public void ClickSellCode()
+    {
+        // Продаємо код за клік, але не більше, ніж є в наявності
+        double amountToSell = System.Math.Min(sellPerClick * globalClickSellMultiplier * globalSalesMultiplier, codeLines);
+        codeLines -= amountToSell;
+        money += amountToSell * codePrice;
+    }
+
+    // --- ПЕРЕРАХУНОК ДОХОДУ (Викликається при покупці будь-чого) ---
+    public void RecalculateProduction()
+    {
+        double newCodePerSec = 0;
+        double newSalesPerSec = 0;
+
+        // 1. Скидаємо глобальні множники
+        globalCodeMultiplier = 1.0;
+        globalSalesMultiplier = 1.0;
+        globalClickCodeMultiplier = 1.0;
+        globalClickSellMultiplier = 1.0;
+        double priceMultiplier = 0.0;
+
+        // 2. Рахуємо глобальні покращення
+        if (UpgradeManager.Instance != null)
+        {
+            foreach (var upgrade in UpgradeManager.Instance.purchasedUpgrades)
             {
-                codeToSell = codeLines;
+                if (upgrade.targetWorker == null)
+                {
+                    if (upgrade.type == UpgradeType.ProductionBoost)
+                    {
+                        globalCodeMultiplier += upgrade.bonusValue / 100.0;
+                    }
+                    else if (upgrade.type == UpgradeType.SalesSpeedBoost)
+                    {
+                        globalSalesMultiplier += upgrade.bonusValue / 100.0;
+                    }
+                }
+
+                if (upgrade.type == UpgradeType.PriceBoost)
+                {
+                    priceMultiplier += upgrade.bonusValue / 100.0;
+                }
+
+                // Множники кліків (завжди глобальні, targetWorker ігнорується)
+                if (upgrade.type == UpgradeType.ClickCodeBoost)
+                {
+                    globalClickCodeMultiplier += upgrade.bonusValue / 100.0;
+                }
+                else if (upgrade.type == UpgradeType.ClickSellBoost)
+                {
+                    globalClickSellMultiplier += upgrade.bonusValue / 100.0;
+                }
+            }
+        }
+
+        // Оновлюємо глобальну ціну коду
+        codePrice = baseCodePrice * (1.0 + priceMultiplier);
+
+        // 3. Рахуємо дохід від кожного типу працівників з урахуванням персональних апгрейдів
+        foreach (var generator in ShopManager.Instance.activeGenerators)
+        {
+            double workerMultiplier = 1.0;
+
+            // Перевірка таргетованих апгрейдів для цього конкретного типу працівника
+            if (UpgradeManager.Instance != null)
+            {
+                foreach (var upgrade in UpgradeManager.Instance.purchasedUpgrades)
+                {
+                    if (upgrade.targetWorker == generator.Data)
+                    {
+                        if (generator.Data.type == GeneratorType.Developer && upgrade.type == UpgradeType.ProductionBoost)
+                        {
+                            workerMultiplier += upgrade.bonusValue / 100.0;
+                        }
+                        else if (generator.Data.type == GeneratorType.Marketer && upgrade.type == UpgradeType.SalesSpeedBoost)
+                        {
+                            workerMultiplier += upgrade.bonusValue / 100.0;
+                        }
+                    }
+                }
             }
 
-            codeLines -= codeToSell;
-            money += codeToSell * codeToMoneyRate;
-        }
-    }
+            // Оновлюємо персональний множник працівника
+            generator.personalMultiplier = workerMultiplier;
 
-    private void UpdateUI()
-    {
-        // Запобіжник, щоб Unity не видавав помилку, якщо тексти ще не підключені
-        if (codeText != null && moneyText != null)
-        {
-            // Використовуємо наш підготовлений форматер
-            codeText.text = $"Lines of code: {Utilities.FormatNumber(codeLines)}";
-            moneyText.text = $"Money: ${Utilities.FormatNumber(money)}"; 
-        }
-    }
+            // Використовуємо чистий OOP-метод для розрахунку загального виробітку цього стеку працівників
+            double genProduction = generator.GetCurrentProduction();
 
-    public void WriteCode()
-    {
-        codeLines += 1;
-        UpdateUI();
+            // РОЗПОДІЛ: Хто є хто?
+            if (generator.Data.type == GeneratorType.Developer)
+            {
+                newCodePerSec += genProduction; // Додаємо до генерації
+            }
+            else if (generator.Data.type == GeneratorType.Marketer)
+            {
+                newSalesPerSec += genProduction; // Додаємо до продажів
+            }
+        }
+
+        totalCodePerSecond = newCodePerSec * globalCodeMultiplier;
+        totalSalesPerSecond = newSalesPerSec * globalSalesMultiplier;
     }
 }

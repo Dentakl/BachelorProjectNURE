@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be223b3cc27ee49208d00363b6c81aec, type: 3}
+  m_Name: ErgonomicChair
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
+  upgradeName: Ergonomic Chair
+  description: Proper posture = proper code. Your back thanks you.
+  baseCost: 10000
+  costMultiplier: 1.5
+  type: 3
+  bonusValue: 150
+  isTargeted: 0
+  targetWorker: {fileID: 0}
+  requiredGenerator: {fileID: 11400000, guid: b335fc671cd7241db835b719376555c6, type: 2}
+  requiredCount: 5
