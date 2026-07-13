@@ -30,6 +30,11 @@ public class GameManager : MonoBehaviour
     public double founderShares = 0;      // Акції для престижу
     public double lifetimeEarnings = 0;   // Зароблено грошей за весь час
 
+    [Header("Offline Production Settings")]
+    public double maxOfflineTimeSeconds = 7200; // Ліміт офлайн-часу в секундах (за замовчуванням 2 години)
+    public OfflinePopupUI offlinePopup;         // Посилання на вікно офлайн-прибутку
+    private string lastSaveTimeString = "";      // Тимчасова змінна для збереженого часу
+
     private void Awake()
     {
         if (Instance == null)
@@ -62,6 +67,9 @@ public class GameManager : MonoBehaviour
 
         // 4. Перераховуємо виробництво
         RecalculateProduction();
+
+        // 5. Розраховуємо офлайн-прибуток
+        CheckOfflineProduction();
     }
 
     private void Update()
@@ -142,6 +150,7 @@ public class GameManager : MonoBehaviour
         codeLines = data.codeLines;
         founderShares = data.founderShares;
         lifetimeEarnings = data.lifetimeEarnings;
+        lastSaveTimeString = data.lastSaveTime; // Отримуємо мітку часу
 
         // Завантажуємо рівні працівників
         if (ShopManager.Instance != null && data.workers != null)
@@ -168,6 +177,54 @@ public class GameManager : MonoBehaviour
                     UpgradeManager.Instance.purchasedUpgrades.Add(upgrade);
                 }
             }
+        }
+    }
+
+    /// <summary>
+    /// Розрахунок пасивного доходу за час відсутності
+    /// </summary>
+    public void CheckOfflineProduction()
+    {
+        if (string.IsNullOrEmpty(lastSaveTimeString)) return;
+
+        try
+        {
+            System.DateTime lastSave = System.DateTime.Parse(lastSaveTimeString, null, System.Globalization.DateTimeStyles.RoundtripKind);
+            double elapsedSeconds = (System.DateTime.UtcNow - lastSave).TotalSeconds;
+
+            // Нараховуємо офлайн-прогрес, тільки якщо гравець був відсутній більше 20 секунд
+            if (elapsedSeconds > 20d && (totalCodePerSecond > 0 || totalSalesPerSecond > 0))
+            {
+                double activeOfflineTime = System.Math.Min(elapsedSeconds, maxOfflineTimeSeconds);
+
+                // 1. Рахуємо згенерований код
+                double codeGenerated = totalCodePerSecond * activeOfflineTime;
+                
+                // 2. Рахуємо проданий код
+                double maxSales = totalSalesPerSecond * activeOfflineTime;
+
+                // Враховуємо "пляшкове горлечко": продати більше, ніж було + згенеровано, не можна
+                double startingCode = codeLines;
+                double codeSold = System.Math.Min(maxSales, startingCode + codeGenerated);
+
+                double moneyEarned = codeSold * codePrice;
+                double netCodeGain = codeGenerated - codeSold;
+
+                // Нараховуємо ресурси
+                codeLines += netCodeGain;
+                money += moneyEarned;
+                lifetimeEarnings += moneyEarned;
+
+                // Показуємо віконце прибутку, якщо призначено UI
+                if (offlinePopup != null && (codeGenerated > 0 || moneyEarned > 0))
+                {
+                    offlinePopup.Setup(elapsedSeconds, maxOfflineTimeSeconds, codeGenerated, moneyEarned);
+                }
+            }
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogError($"[GameManager] Error calculating offline production: {e.Message}");
         }
     }
 
