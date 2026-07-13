@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be223b3cc27ee49208d00363b6c81aec, type: 3}
+  m_Name: SeriesAFunding
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
+  upgradeName: Series A Funding
+  description: VCs finally believed in you. $50M valuation. Time to burn money.
+  baseCost: 10000000000
+  costMultiplier: 1.5
+  type: 1
+  bonusValue: 200
+  isTargeted: 0
+  targetWorker: {fileID: 0}
+  requiredGenerator: {fileID: 11400000, guid: b1ad1ead0d1e94331b81c548413cd170, type: 2}
+  requiredCount: 10

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e2277dd845f248a0bac1d19c91fdefe, type: 3}
+  m_Name: SubwayFlyers
+  m_EditorClassIdentifier: Assembly-CSharp::GeneratorData
+  workerName: Subway Flyers
+  description: Роздрукував рекламу на домашньому принтері та роздаєш біля входу з метро.
+  type: 1
+  baseCost: 1500
+  costMultiplier: 1.15
+  baseProductionPerSecond: 3
+  polynomialCoeff: 0.05
+  polynomialPower: 2.0

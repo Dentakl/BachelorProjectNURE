@@ -249,6 +249,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5eda4330fc2c0402281010b598cd182a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorkerItem
+  data: {fileID: 0}
+  personalMultiplier: 1
   nameText: {fileID: 7531599521511661842}
   statsText: {fileID: 6496906455961226112}
   buyButton: {fileID: 2246926934008808854}
@@ -516,7 +518,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: -135.72922, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
