@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: JuniorDev
   m_EditorClassIdentifier: Assembly-CSharp::GeneratorData
   workerName: Junior Programmer
-  description: He knows his job(10% of the time).
+  description: "\u0412\u0456\u043D \u0437\u043D\u0430\u0454 \u0441\u0432\u043E\u044E
+    \u0440\u043E\u0431\u043E\u0442\u0443 (10% \u0447\u0430\u0441\u0443)."
+  icon: {fileID: 0}
   type: 0
   baseCost: 20000000
   costMultiplier: 1.15
   baseProductionPerSecond: 6500
   polynomialCoeff: 0.03
-  polynomialPower: 2.0
+  polynomialPower: 2

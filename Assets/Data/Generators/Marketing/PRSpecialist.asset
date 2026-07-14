@@ -13,10 +13,15 @@ MonoBehaviour:
   m_Name: PRSpecialist
   m_EditorClassIdentifier: Assembly-CSharp::GeneratorData
   workerName: TechCrunch PR Specialist
-  description: Купує замовну статтю на великому ІТ-ресурсі. Тепер ми 'перспективний стартап року'.
+  description: "\u041A\u0443\u043F\u0443\u0454 \u0437\u0430\u043C\u043E\u0432\u043D\u0443
+    \u0441\u0442\u0430\u0442\u0442\u044E \u043D\u0430 \u0432\u0435\u043B\u0438\u043A\u043E\u043C\u0443
+    \u0406\u0422-\u0440\u0435\u0441\u0443\u0440\u0441\u0456. \u0422\u0435\u043F\u0435\u0440
+    \u043C\u0438 '\u043F\u0435\u0440\u0441\u043F\u0435\u043A\u0442\u0438\u0432\u043D\u0438\u0439
+    \u0441\u0442\u0430\u0440\u0442\u0430\u043F \u0440\u043E\u043A\u0443'."
+  icon: {fileID: 0}
   type: 1
   baseCost: 10000000000000
   costMultiplier: 1.15
   baseProductionPerSecond: 13000000
   polynomialCoeff: 0.02
-  polynomialPower: 2.0
+  polynomialPower: 2

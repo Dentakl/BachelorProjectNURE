@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: PU_MechanicalKeyboard
   m_EditorClassIdentifier: Assembly-CSharp::PrestigeUpgradeData
   upgradeName: Mechanical Keyboard
-  description: Increase code click power by +100% per level.
+  description: "\u0417\u0431\u0456\u043B\u044C\u0448\u0443\u0454 \u043F\u043E\u0442\u0443\u0436\u043D\u0456\u0441\u0442\u044C
+    \u043A\u043B\u0456\u043A\u0443 \u043A\u043E\u0434\u0443 \u043D\u0430 +100% \u0437\u0430
+    \u0440\u0456\u0432\u0435\u043D\u044C."
   type: 3
   maxLevel: 50
   baseCost: 40

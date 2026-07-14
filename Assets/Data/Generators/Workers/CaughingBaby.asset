@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: CaughingBaby
   m_EditorClassIdentifier: Assembly-CSharp::GeneratorData
   workerName: Caughing baby
-  description: Writes code, maybe. Mostly caughs.
+  description: "\u041F\u0438\u0448\u0435 \u043A\u043E\u0434, \u043D\u0430\u043F\u0435\u0432\u043D\u043E.
+    \u0412 \u043E\u0441\u043D\u043E\u0432\u043D\u043E\u043C\u0443 \u043A\u0430\u0448\u043B\u044F\u0454."
+  icon: {fileID: 0}
   type: 0
   baseCost: 50
   costMultiplier: 1.15
   baseProductionPerSecond: 0.5
   polynomialCoeff: 0.05
-  polynomialPower: 2.0
+  polynomialPower: 2

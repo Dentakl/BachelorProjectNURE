@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: PremiumBananas
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   upgradeName: Premium Bananas
-  description: Купує преміальні банани для офісних кодинг-мавп. Збільшує продуктивність Coding Monkey на 50%.
+  description: "\u041A\u0443\u043F\u0443\u0454 \u043F\u0440\u0435\u043C\u0456\u0430\u043B\u044C\u043D\u0456
+    \u0431\u0430\u043D\u0430\u043D\u0438 \u0434\u043B\u044F \u043E\u0444\u0456\u0441\u043D\u0438\u0445
+    \u043A\u043E\u0434\u0438\u043D\u0433-\u043C\u0430\u0432\u043F. \u0417\u0431\u0456\u043B\u044C\u0448\u0443\u0454
+    \u043F\u0440\u043E\u0434\u0443\u043A\u0442\u0438\u0432\u043D\u0456\u0441\u0442\u044C
+    Coding Monkey \u043D\u0430 50%."
   baseCost: 15000
   costMultiplier: 1.5
   type: 2

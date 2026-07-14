@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: MechanicalKeyboard
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   upgradeName: Mechanical Keyboard
-  description: Cherry blues go BRR. Double your typing speed.
+  description: "\u0421\u0438\u043D\u0456 \u0441\u0432\u0456\u0447\u0456 \u0440\u043E\u0431\u043B\u044F\u0442\u044C
+    \u041A\u041B\u0410\u0426-\u041A\u041B\u0410\u0426. \u041F\u043E\u0434\u0432\u043E\u044E\u0454
+    \u0448\u0432\u0438\u0434\u043A\u0456\u0441\u0442\u044C \u0434\u0440\u0443\u043A\u0443."
   baseCost: 200
   costMultiplier: 1.5
   type: 3

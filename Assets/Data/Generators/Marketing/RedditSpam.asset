@@ -13,10 +13,13 @@ MonoBehaviour:
   m_Name: RedditSpam
   m_EditorClassIdentifier: Assembly-CSharp::GeneratorData
   workerName: Spam in reddit
-  description: You started spamming ads for your business in reddit.
+  description: "\u0422\u0438 \u043F\u043E\u0447\u0430\u0432 \u0441\u043F\u0430\u043C\u0438\u0442\u0438
+    \u0440\u0435\u043A\u043B\u0430\u043C\u043E\u044E \u0441\u0432\u043E\u0433\u043E
+    \u0431\u0456\u0437\u043D\u0435\u0441\u0443 \u0432 Reddit."
+  icon: {fileID: 0}
   type: 1
   baseCost: 12000
   costMultiplier: 1.15
   baseProductionPerSecond: 12
   polynomialCoeff: 0.04
-  polynomialPower: 2.0
+  polynomialPower: 2

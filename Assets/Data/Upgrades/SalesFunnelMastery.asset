@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: SalesFunnelMastery
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   upgradeName: Sales Funnel Mastery
-  description: AIDA framework at its finest. Awareness, Interest, Desire, Action.
+  description: "\u0424\u0440\u0435\u0439\u043C\u0432\u043E\u0440\u043A AIDA \u0432
+    \u0434\u0456\u0457. \u0423\u0432\u0430\u0433\u0430, \u0406\u043D\u0442\u0435\u0440\u0435\u0441,
+    \u0411\u0430\u0436\u0430\u043D\u043D\u044F, \u0414\u0456\u044F."
   baseCost: 5000000
   costMultiplier: 1.5
   type: 4

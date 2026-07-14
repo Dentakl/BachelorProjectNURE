@@ -13,7 +13,10 @@ MonoBehaviour:
   m_Name: QuantumFingers
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   upgradeName: Quantum Fingers
-  description: Your fingers exist in multiple timelines, typing simultaneously.
+  description: "\u0422\u0432\u043E\u0457 \u043F\u0430\u043B\u044C\u0446\u0456 \u0456\u0441\u043D\u0443\u044E\u0442\u044C
+    \u0443 \u043A\u0456\u043B\u044C\u043A\u043E\u0445 \u0447\u0430\u0441\u043E\u0432\u0438\u0445
+    \u043B\u0456\u043D\u0456\u044F\u0445, \u0434\u0440\u0443\u043A\u0443\u044E\u0447\u0438
+    \u043E\u0434\u043D\u043E\u0447\u0430\u0441\u043D\u043E."
   baseCost: 500000000000
   costMultiplier: 1.5
   type: 3
