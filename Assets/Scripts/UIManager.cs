@@ -19,6 +19,10 @@ public class UIManager : MonoBehaviour
     [SerializeField] private PrestigeShopUI prestigeShop;       // Магазин престиж-апгрейдів
     [SerializeField] private Button sharesShopButton;           // Кнопка відкриття магазину акцій
 
+    [Header("Settings UI")]
+    [SerializeField] private SettingsPopupUI settingsPopup;     // Вікно налаштувань
+    [SerializeField] private Button settingsButton;             // Кнопка налаштувань (шестірня)
+
     [Header("Shop Main Window")]
     [SerializeField] private GameObject shopContainerPanel;
 
@@ -34,15 +38,7 @@ public class UIManager : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance == null)
-        {
-            Instance = this;
-            DontDestroyOnLoad(gameObject); // Знадобиться для Save/Load системи при зміні сцен
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
+        Instance = this;
     }
 
     private void Start()
@@ -50,10 +46,15 @@ public class UIManager : MonoBehaviour
         // При старті гри магазин завжди закритий
         CloseShop();
 
-        // Ховаємо попап престижу
+        // Ховаємо попап престижу та налаштувань
         if (prestigePopup != null)
         {
             prestigePopup.gameObject.SetActive(false);
+        }
+
+        if (settingsPopup != null)
+        {
+            settingsPopup.gameObject.SetActive(false);
         }
 
         // Підключаємо кнопку Pivot
@@ -66,6 +67,12 @@ public class UIManager : MonoBehaviour
         if (sharesShopButton != null)
         {
             sharesShopButton.onClick.AddListener(OnSharesShopClicked);
+        }
+
+        // Підключаємо кнопку налаштувань
+        if (settingsButton != null)
+        {
+            settingsButton.onClick.AddListener(OnSettingsButtonClicked);
         }
     }
 
@@ -148,6 +155,14 @@ public class UIManager : MonoBehaviour
         if (prestigeShop != null)
         {
             prestigeShop.OpenShop();
+        }
+    }
+
+    private void OnSettingsButtonClicked()
+    {
+        if (settingsPopup != null)
+        {
+            settingsPopup.OpenSettings();
         }
     }
 
