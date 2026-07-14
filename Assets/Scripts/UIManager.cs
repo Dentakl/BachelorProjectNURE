@@ -11,6 +11,14 @@ public class UIManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI codeLinesText;
     [SerializeField] private TextMeshProUGUI moneyText;
 
+    [Header("Prestige UI")]
+    [SerializeField] private TextMeshProUGUI sharesText;       // Відображення акцій та бонусу
+    [SerializeField] private Button pivotButton;                // Кнопка "Pivot" (збоку)
+    [SerializeField] private TextMeshProUGUI pivotButtonText;   // Текст на кнопці Pivot
+    [SerializeField] private PrestigePopupUI prestigePopup;     // Вікно підтвердження престижу
+    [SerializeField] private PrestigeShopUI prestigeShop;       // Магазин престиж-апгрейдів
+    [SerializeField] private Button sharesShopButton;           // Кнопка відкриття магазину акцій
+
     [Header("Shop Main Window")]
     [SerializeField] private GameObject shopContainerPanel;
 
@@ -41,6 +49,24 @@ public class UIManager : MonoBehaviour
     {
         // При старті гри магазин завжди закритий
         CloseShop();
+
+        // Ховаємо попап престижу
+        if (prestigePopup != null)
+        {
+            prestigePopup.gameObject.SetActive(false);
+        }
+
+        // Підключаємо кнопку Pivot
+        if (pivotButton != null)
+        {
+            pivotButton.onClick.AddListener(OnPivotButtonClicked);
+        }
+
+        // Підключаємо кнопку магазину акцій
+        if (sharesShopButton != null)
+        {
+            sharesShopButton.onClick.AddListener(OnSharesShopClicked);
+        }
     }
 
     private void Update()
@@ -57,6 +83,71 @@ public class UIManager : MonoBehaviour
             double moneyPerSec = GameManager.Instance.totalSalesPerSecond * GameManager.Instance.codePrice;
             string moneyRate = Utilities.FormatNumber(moneyPerSec);
             moneyText.text = $"Money: ${moneyAmt}\n<size=50%><color=#88ff88>(+${moneyRate} /s)</color></size>";
+        }
+
+        // Оновлюємо UI престижу
+        UpdatePrestigeUI();
+    }
+
+    // --- Престиж UI ---
+
+    private void UpdatePrestigeUI()
+    {
+        if (PrestigeManager.Instance == null) return;
+
+        // Оновлюємо текст акцій
+        if (sharesText != null)
+        {
+            double totalShares = PrestigeManager.Instance.totalShares;
+            double multiplier = PrestigeManager.Instance.GetPrestigeMultiplier();
+
+            if (totalShares > 0)
+            {
+                sharesText.text = $"Shares: {totalShares:F0}\n<size=60%>x{multiplier:F2} bonus</size>";
+            }
+            else
+            {
+                sharesText.text = "Shares: 0";
+            }
+        }
+
+        // Оновлюємо стан кнопки Pivot
+        if (pivotButton != null)
+        {
+            bool canPrestige = PrestigeManager.Instance.CanPrestige();
+            pivotButton.interactable = canPrestige;
+
+            if (pivotButtonText != null)
+            {
+                int pendingShares = PrestigeManager.Instance.CalculatePendingShares();
+                if (canPrestige)
+                {
+                    pivotButtonText.text = $"PRESTIGE\n<size=70%>+{pendingShares} shares</size>";
+                }
+                else
+                {
+                    pivotButtonText.text = "PRESTIGE\n<size=70%>not ready</size>";
+                }
+            }
+        }
+    }
+
+    private void OnPivotButtonClicked()
+    {
+        if (PrestigeManager.Instance != null && PrestigeManager.Instance.CanPrestige())
+        {
+            if (prestigePopup != null)
+            {
+                prestigePopup.Setup();
+            }
+        }
+    }
+
+    private void OnSharesShopClicked()
+    {
+        if (prestigeShop != null)
+        {
+            prestigeShop.OpenShop();
         }
     }
 

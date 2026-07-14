@@ -27,7 +27,7 @@ public class GameManager : MonoBehaviour
     [HideInInspector] public double globalClickSellMultiplier = 1.0;
 
     [Header("Meta Progression (Prestige)")]
-    public double founderShares = 0;      // Акції для престижу
+    public double founderShares = 0;      // Акції для престижу (legacy, тепер у PrestigeManager)
     public double lifetimeEarnings = 0;   // Зароблено грошей за весь час
 
     [Header("Offline Production Settings")]
@@ -88,7 +88,9 @@ public class GameManager : MonoBehaviour
 
             // Віднімаємо проданий код і додаємо гроші
             codeLines -= actualCodeToSell;
-            money += actualCodeToSell * codePrice;
+            double gain = actualCodeToSell * codePrice;
+            money += gain;
+            lifetimeEarnings += gain; // Трекінг пасивних продажів у lifetimeEarnings
         }
     }
 
@@ -140,6 +142,12 @@ public class GameManager : MonoBehaviour
             }
         }
 
+        // Зберігаємо дані престижу
+        if (PrestigeManager.Instance != null)
+        {
+            PrestigeManager.Instance.SavePrestigeData(data);
+        }
+
         SaveSystem.Save(data);
     }
 
@@ -178,6 +186,12 @@ public class GameManager : MonoBehaviour
                 }
             }
         }
+
+        // Завантажуємо дані престижу
+        if (PrestigeManager.Instance != null)
+        {
+            PrestigeManager.Instance.LoadPrestigeData(data);
+        }
     }
 
     /// <summary>
@@ -192,10 +206,17 @@ public class GameManager : MonoBehaviour
             System.DateTime lastSave = System.DateTime.Parse(lastSaveTimeString, null, System.Globalization.DateTimeStyles.RoundtripKind);
             double elapsedSeconds = (System.DateTime.UtcNow - lastSave).TotalSeconds;
 
+            // Враховуємо бонус офлайн-годин від престиж-апгрейдів
+            double currentMaxOffline = maxOfflineTimeSeconds;
+            if (PrestigeManager.Instance != null)
+            {
+                currentMaxOffline += PrestigeManager.Instance.GetUpgradeBonusTotal(PrestigeUpgradeType.OfflineHours);
+            }
+
             // Нараховуємо офлайн-прогрес, тільки якщо гравець був відсутній більше 20 секунд
             if (elapsedSeconds > 20d && (totalCodePerSecond > 0 || totalSalesPerSecond > 0))
             {
-                double activeOfflineTime = System.Math.Min(elapsedSeconds, maxOfflineTimeSeconds);
+                double activeOfflineTime = System.Math.Min(elapsedSeconds, currentMaxOffline);
 
                 // 1. Рахуємо згенерований код
                 double codeGenerated = totalCodePerSecond * activeOfflineTime;
@@ -218,7 +239,7 @@ public class GameManager : MonoBehaviour
                 // Показуємо віконце прибутку, якщо призначено UI
                 if (offlinePopup != null && (codeGenerated > 0 || moneyEarned > 0))
                 {
-                    offlinePopup.Setup(elapsedSeconds, maxOfflineTimeSeconds, codeGenerated, moneyEarned);
+                    offlinePopup.Setup(elapsedSeconds, currentMaxOffline, codeGenerated, moneyEarned);
                 }
             }
         }
@@ -288,6 +309,28 @@ public class GameManager : MonoBehaviour
             }
         }
 
+        // 2.5. Застосовуємо престиж-апгрейди (постійні бонуси)
+        if (PrestigeManager.Instance != null)
+        {
+            // Dev Accelerator: +X% до виробництва розробників
+            globalCodeMultiplier += PrestigeManager.Instance.GetUpgradeBonusTotal(PrestigeUpgradeType.DevProductionBoost) / 100.0;
+
+            // Sales Pipeline: +X% до маркетологів
+            globalSalesMultiplier += PrestigeManager.Instance.GetUpgradeBonusTotal(PrestigeUpgradeType.SalesBoost) / 100.0;
+
+            // Mechanical Keyboard: +X% до сили кліку (код)
+            globalClickCodeMultiplier += PrestigeManager.Instance.GetUpgradeBonusTotal(PrestigeUpgradeType.ClickCodeBoost) / 100.0;
+
+            // Sales Mastery: +X% до сили продажу (клік)
+            globalClickSellMultiplier += PrestigeManager.Instance.GetUpgradeBonusTotal(PrestigeUpgradeType.ClickSellBoost) / 100.0;
+
+            // Premium Pricing: +X% до ціни коду
+            priceMultiplier += PrestigeManager.Instance.GetUpgradeBonusTotal(PrestigeUpgradeType.CodePriceBoost) / 100.0;
+
+            // Offline Hours: оновлюємо maxOfflineTimeSeconds
+            // (обробляється в CheckOfflineProduction() динамічно)
+        }
+
         // Оновлюємо глобальну ціну коду
         codePrice = baseCodePrice * (1.0 + priceMultiplier);
 
@@ -332,7 +375,14 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        totalCodePerSecond = newCodePerSec * globalCodeMultiplier;
-        totalSalesPerSecond = newSalesPerSec * globalSalesMultiplier;
+        // 4. Фінальний множник: стандартні апгрейди × престиж-множник
+        double prestigeMultiplier = 1.0;
+        if (PrestigeManager.Instance != null)
+        {
+            prestigeMultiplier = PrestigeManager.Instance.GetPrestigeMultiplier();
+        }
+
+        totalCodePerSecond = newCodePerSec * globalCodeMultiplier * prestigeMultiplier;
+        totalSalesPerSecond = newSalesPerSec * globalSalesMultiplier * prestigeMultiplier;
     }
 }

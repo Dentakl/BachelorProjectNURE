@@ -17,6 +17,14 @@ public class SaveData
     public double founderShares;
     public double lifetimeEarnings;
 
+    // Престиж (Cookie Clicker model)
+    public double totalShares;      // Загальна кількість зароблених акцій (пасивний бонус)
+    public double spendableShares;  // Баланс для покупки престиж-апгрейдів
+    public int totalPrestiges;      // Лічильник кількості ребрендингів
+
+    // Рівні престиж-апгрейдів
+    public List<PrestigeUpgradeSaveEntry> prestigeUpgrades = new List<PrestigeUpgradeSaveEntry>();
+
     // Час останнього виходу для офлайн-видобутку
     public string lastSaveTime;
 }
@@ -30,6 +38,19 @@ public struct WorkerSaveEntry
     public WorkerSaveEntry(string name, int lvl)
     {
         workerName = name;
+        level = lvl;
+    }
+}
+
+[Serializable]
+public struct PrestigeUpgradeSaveEntry
+{
+    public string upgradeName; // Назва престиж-апгрейду (ім'я ScriptableObject)
+    public int level;          // Поточний рівень
+
+    public PrestigeUpgradeSaveEntry(string name, int lvl)
+    {
+        upgradeName = name;
         level = lvl;
     }
 }

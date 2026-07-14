@@ -75,4 +75,27 @@ public class UpgradeManager : MonoBehaviour
         // Перераховуємо економіку (GameManager сам підтягне бонус зі списку purchasedUpgrades)
         GameManager.Instance.RecalculateProduction();
     }
+
+    /// <summary>
+    /// Скидання всіх апгрейдів при престижі
+    /// Очищує списки та знищує UI-картки
+    /// </summary>
+    public void ResetUpgrades()
+    {
+        purchasedUpgrades.Clear();
+
+        // Знищуємо всі UI-картки в панелі апгрейдів
+        if (upgradesContent != null)
+        {
+            for (int i = upgradesContent.childCount - 1; i >= 0; i--)
+            {
+                Destroy(upgradesContent.GetChild(i).gameObject);
+            }
+        }
+
+        spawnedUpgrades.Clear();
+
+        // Перевіряємо умови заново (деякі базові апгрейди можуть бути доступні одразу)
+        CheckUnlocks();
+    }
 }
