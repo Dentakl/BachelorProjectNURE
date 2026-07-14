@@ -32,6 +32,7 @@ public class GameManager : MonoBehaviour
 
     [Header("Offline Production Settings")]
     public double maxOfflineTimeSeconds = 7200; // Ліміт офлайн-часу в секундах (за замовчуванням 2 години)
+    [Range(0f, 1f)] public double offlineEfficiency = 0.5; // Коефіцієнт ефективності офлайну (EfficiencyCoefficient у звіті)
     public OfflinePopupUI offlinePopup;         // Посилання на вікно офлайн-прибутку
     private string lastSaveTimeString = "";      // Тимчасова змінна для збереженого часу
 
@@ -218,11 +219,11 @@ public class GameManager : MonoBehaviour
             {
                 double activeOfflineTime = System.Math.Min(elapsedSeconds, currentMaxOffline);
 
-                // 1. Рахуємо згенерований код
-                double codeGenerated = totalCodePerSecond * activeOfflineTime;
+                // 1. Рахуємо згенерований код з урахуванням ефективності офлайну
+                double codeGenerated = totalCodePerSecond * activeOfflineTime * offlineEfficiency;
                 
-                // 2. Рахуємо проданий код
-                double maxSales = totalSalesPerSecond * activeOfflineTime;
+                // 2. Рахуємо проданий код з урахуванням ефективності офлайну
+                double maxSales = totalSalesPerSecond * activeOfflineTime * offlineEfficiency;
 
                 // Враховуємо "пляшкове горлечко": продати більше, ніж було + згенеровано, не можна
                 double startingCode = codeLines;
