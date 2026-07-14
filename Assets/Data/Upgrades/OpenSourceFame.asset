@@ -13,7 +13,10 @@ MonoBehaviour:
   m_Name: OpenSourceFame
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   upgradeName: Open Source Fame
-  description: Your repo has 100K GitHub stars. People pay for the premium version.
+  description: "\u0422\u0432\u0456\u0439 \u0440\u0435\u043F\u043E\u0437\u0438\u0442\u043E\u0440\u0456\u0439
+    \u043C\u0430\u0454 100 \u0442\u0438\u0441\u044F\u0447 \u0437\u0456\u0440\u043E\u043A.
+    \u041B\u044E\u0434\u0438 \u043F\u043B\u0430\u0442\u044F\u0442\u044C \u0437\u0430
+    \u043F\u0440\u0435\u043C\u0456\u0443\u043C \u0432\u0435\u0440\u0441\u0456\u044E."
   baseCost: 100000000
   costMultiplier: 1.5
   type: 1

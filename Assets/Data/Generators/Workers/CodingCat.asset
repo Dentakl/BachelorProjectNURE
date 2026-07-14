@@ -13,10 +13,14 @@ MonoBehaviour:
   m_Name: CodingCat
   m_EditorClassIdentifier: Assembly-CSharp::GeneratorData
   workerName: Coding Cat
-  description: Спить на ноутбуці, бо він теплий. Коли потягується, затискає клавішу 'W'.
+  description: "\u0421\u043F\u0438\u0442\u044C \u043D\u0430 \u043D\u043E\u0443\u0442\u0431\u0443\u0446\u0456,
+    \u0431\u043E \u0432\u0456\u043D \u0442\u0435\u043F\u043B\u0438\u0439. \u041A\u043E\u043B\u0438
+    \u043F\u043E\u0442\u044F\u0433\u0443\u0454\u0442\u044C\u0441\u044F, \u0437\u0430\u0442\u0438\u0441\u043A\u0430\u0454
+    \u043A\u043B\u0430\u0432\u0456\u0448\u0443 'W'."
+  icon: {fileID: 0}
   type: 0
   baseCost: 300
   costMultiplier: 1.15
   baseProductionPerSecond: 2
   polynomialCoeff: 0.05
-  polynomialPower: 2.0
+  polynomialPower: 2

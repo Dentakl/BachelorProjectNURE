@@ -13,10 +13,14 @@ MonoBehaviour:
   m_Name: MiddleDev
   m_EditorClassIdentifier: Assembly-CSharp::GeneratorData
   workerName: Middle Programmer
-  description: Now he has constant undersleep and a big coffee addiction.
+  description: "\u0422\u0435\u043F\u0435\u0440 \u0443 \u043D\u044C\u043E\u0433\u043E
+    \u043F\u043E\u0441\u0442\u0456\u0439\u043D\u0438\u0439 \u043D\u0435\u0434\u043E\u0441\u0438\u043F
+    \u0456 \u0432\u0435\u043B\u0438\u043A\u0430 \u0437\u0430\u043B\u0435\u0436\u043D\u0456\u0441\u0442\u044C
+    \u0432\u0456\u0434 \u043A\u0430\u0432\u0438."
+  icon: {fileID: 0}
   type: 0
   baseCost: 5100000000
   costMultiplier: 1.15
   baseProductionPerSecond: 220000
   polynomialCoeff: 0.02
-  polynomialPower: 2.0
+  polynomialPower: 2

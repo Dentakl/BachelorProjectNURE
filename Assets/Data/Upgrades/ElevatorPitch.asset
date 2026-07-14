@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: ElevatorPitch
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   upgradeName: Elevator Pitch
-  description: 30 seconds to close the deal. Rehearsed 1000 times.
+  description: "30 \u0441\u0435\u043A\u0443\u043D\u0434, \u0449\u043E\u0431 \u0443\u043A\u043B\u0430\u0441\u0442\u0438
+    \u0443\u0433\u043E\u0434\u0443. \u0412\u0456\u0434\u0440\u0435\u043F\u0435\u0442\u0438\u0440\u0443\u0432\u0430\u043D\u043E
+    1000 \u0440\u0430\u0437\u0456\u0432."
   baseCost: 50000
   costMultiplier: 1.5
   type: 4

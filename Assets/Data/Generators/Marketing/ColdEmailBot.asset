@@ -13,10 +13,13 @@ MonoBehaviour:
   m_Name: ColdEmailBot
   m_EditorClassIdentifier: Assembly-CSharp::GeneratorData
   workerName: Cold Email Bot
-  description: Надсилає 10 000 спам-листів на годину. 99% потрапляє в спам, але 1% випадково купує.
+  description: "\u041D\u0430\u0434\u0441\u0438\u043B\u0430\u0454 \u043C\u0456\u043B\u044C\u0439\u043E\u043D\u0438
+    \u043B\u0438\u0441\u0442\u0456\u0432 \u0449\u043E\u0434\u043D\u044F. \u041A\u043E\u043D\u0432\u0435\u0440\u0441\u0456\u044F
+    0.0001%, \u0430\u043B\u0435 \u0446\u0435 \u043F\u0440\u0430\u0446\u044E\u0454!"
+  icon: {fileID: 0}
   type: 1
   baseCost: 3300000000
   costMultiplier: 1.15
   baseProductionPerSecond: 65000
   polynomialCoeff: 0.03
-  polynomialPower: 2.0
+  polynomialPower: 2

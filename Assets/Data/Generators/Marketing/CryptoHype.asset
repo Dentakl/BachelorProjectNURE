@@ -12,11 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e2277dd845f248a0bac1d19c91fdefe, type: 3}
   m_Name: CryptoHype
   m_EditorClassIdentifier: Assembly-CSharp::GeneratorData
-  workerName: Crypto Hype Promoter
-  description: Каже всім, що наш код працює на блокчейні та підтримує NFT. Продажі злітають!
+  workerName: Crypto Twitter Hype
+  description: "\u0420\u0435\u043A\u043B\u0430\u043C\u0443\u0454 \u043D\u0430\u0448
+    \u043F\u0440\u043E\u0434\u0443\u043A\u0442 \u044F\u043A \u043D\u0430\u0441\u0442\u0443\u043F\u043D\u0438\u0439
+    Web3 \u0440\u0435\u0432\u043E\u043B\u044E\u0446\u0456\u0439\u043D\u0438\u0439
+    \u0441\u0442\u0430\u0440\u0442\u0430\u043F."
+  icon: {fileID: 0}
   type: 1
   baseCost: 750000000000
   costMultiplier: 1.15
   baseProductionPerSecond: 2200000
   polynomialCoeff: 0.02
-  polynomialPower: 2.0
+  polynomialPower: 2

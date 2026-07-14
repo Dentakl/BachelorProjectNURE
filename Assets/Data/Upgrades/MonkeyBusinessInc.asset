@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: MonkeyBusinessInc
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   upgradeName: Monkey Business Inc.
-  description: The monkeys formed a corporation. They have a CEO now.
+  description: "\u041C\u0430\u0432\u043F\u0438 \u0441\u0442\u0432\u043E\u0440\u0438\u043B\u0438
+    \u043A\u043E\u0440\u043F\u043E\u0440\u0430\u0446\u0456\u044E. \u0422\u0435\u043F\u0435\u0440
+    \u0443 \u043D\u0438\u0445 \u0454 CEO."
   baseCost: 1500000
   costMultiplier: 1.5
   type: 2

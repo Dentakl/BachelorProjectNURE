@@ -100,7 +100,13 @@ public class GameManager : MonoBehaviour
     // Для кнопки "Write Code"
     public void ClickWriteCode()
     {
-        codeLines += codePerClick * globalClickCodeMultiplier * globalCodeMultiplier;
+        double prestigeMultiplier = 1.0;
+        if (PrestigeManager.Instance != null)
+        {
+            prestigeMultiplier = PrestigeManager.Instance.GetPrestigeMultiplier();
+        }
+
+        codeLines += codePerClick * globalClickCodeMultiplier * globalCodeMultiplier * prestigeMultiplier;
 
         if (AudioManager.Instance != null)
         {
@@ -111,8 +117,14 @@ public class GameManager : MonoBehaviour
     // Для кнопки "Sell Code"
     public void ClickSellCode()
     {
+        double prestigeMultiplier = 1.0;
+        if (PrestigeManager.Instance != null)
+        {
+            prestigeMultiplier = PrestigeManager.Instance.GetPrestigeMultiplier();
+        }
+
         // Продаємо код за клік, але не більше, ніж є в наявності
-        double amountToSell = System.Math.Min(sellPerClick * globalClickSellMultiplier * globalSalesMultiplier, codeLines);
+        double amountToSell = System.Math.Min(sellPerClick * globalClickSellMultiplier * globalSalesMultiplier * prestigeMultiplier, codeLines);
         codeLines -= amountToSell;
         double gain = amountToSell * codePrice;
         money += gain;

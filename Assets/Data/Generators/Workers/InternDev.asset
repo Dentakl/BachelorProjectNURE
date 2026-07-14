@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: InternDev
   m_EditorClassIdentifier: Assembly-CSharp::GeneratorData
   workerName: Uni intern
-  description: I HATE CALCULUS
+  description: "\u042F \u041D\u0415\u041D\u0410\u0412\u0418\u0414\u0416\u0423 \u0412\u0418\u0429\u0423
+    \u041C\u0410\u0422\u0415\u041C\u0410\u0422\u0418\u041A\u0423!"
+  icon: {fileID: 0}
   type: 0
   baseCost: 130000
   costMultiplier: 1.15
   baseProductionPerSecond: 200
   polynomialCoeff: 0.04
-  polynomialPower: 2.0
+  polynomialPower: 2

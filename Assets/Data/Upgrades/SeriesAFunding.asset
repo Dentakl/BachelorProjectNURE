@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: SeriesAFunding
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   upgradeName: Series A Funding
-  description: VCs finally believed in you. $50M valuation. Time to burn money.
+  description: "\u0406\u043D\u0432\u0435\u0441\u0442\u043E\u0440\u0438 \u043F\u043E\u0432\u0456\u0440\u0438\u043B\u0438
+    \u0432 \u0442\u0435\u0431\u0435. \u041E\u0446\u0456\u043D\u043A\u0430 $50\u041C.
+    \u0427\u0430\u0441 \u0441\u043F\u0430\u043B\u044E\u0432\u0430\u0442\u0438 \u0433\u0440\u043E\u0448\u0456."
   baseCost: 10000000000
   costMultiplier: 1.5
   type: 1
