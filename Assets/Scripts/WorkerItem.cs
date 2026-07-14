@@ -56,6 +56,12 @@ public class WorkerItem : MonoBehaviour
             GameManager.Instance.RecalculateProduction();
 
             if (UpgradeManager.Instance != null) UpgradeManager.Instance.CheckUnlocks();
+
+            // Відтворюємо звук покупки
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlaySFX(SFXType.PurchaseUp);
+            }
         }
     }
 

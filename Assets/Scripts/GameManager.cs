@@ -101,6 +101,11 @@ public class GameManager : MonoBehaviour
     public void ClickWriteCode()
     {
         codeLines += codePerClick * globalClickCodeMultiplier * globalCodeMultiplier;
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySFX(SFXType.KeyboardClick);
+        }
     }
 
     // Для кнопки "Sell Code"
@@ -112,6 +117,19 @@ public class GameManager : MonoBehaviour
         double gain = amountToSell * codePrice;
         money += gain;
         lifetimeEarnings += gain; // Додаємо до накопичувального життєвого балансу
+
+        if (AudioManager.Instance != null)
+        {
+            if (gain > 0)
+            {
+                AudioManager.Instance.PlaySFX(SFXType.CoinJingle);
+            }
+            else
+            {
+                // Якщо коду немає для продажу, програємо просто клацання клавіатури
+                AudioManager.Instance.PlaySFX(SFXType.KeyboardClick);
+            }
+        }
     }
 
     // --- АВТОМАТИЧНЕ ЗБЕРЕЖЕННЯ / ЗАВАНТАЖЕННЯ ---
