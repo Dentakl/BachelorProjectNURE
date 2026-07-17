@@ -11,7 +11,18 @@ public static class SaveSystem
         try
         {
             string json = JsonUtility.ToJson(data, true);
-            File.WriteAllText(SavePath, json);
+            string tempPath = SavePath + ".temp";
+            
+            // Запис у тимчасовий файл
+            File.WriteAllText(tempPath, json);
+            
+            // Атомарне перейменування (заміна)
+            if (File.Exists(SavePath))
+            {
+                File.Delete(SavePath);
+            }
+            File.Move(tempPath, SavePath);
+            
             Debug.Log($"[SaveSystem] Game saved successfully to: {SavePath}");
         }
         catch (System.Exception e)
